@@ -1,0 +1,44 @@
+name: Build and release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dipendenze Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libwayland-dev libxkbcommon-dev
+
+      - name: Configura e compila
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release -j
+
+      - name: Prepara lo zip
+        shell: bash
+        run: |
+          mkdir dist
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp build/Release/mio_progetto.exe dist/
+          else
+            cp build/mio_progetto dist/
+          fi
+          [ -d resources ] && cp -r resources dist/ || true
+          cd dist && 7z a ../pong-${{ runner.os }}.zip .
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: pong-${{ runner.os }}.zip
