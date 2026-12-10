@@ -6,7 +6,7 @@ Game GameCreate(int screenWidth, int screenHeight)
     game.player = PaddleCreate(30, screenHeight / 2 - 50, 300, 60, 300);
     game.pc = PaddleCreate(screenWidth - 90, screenHeight / 2 - 50, 450, 60, 300);
     game.ball = BallCreate(screenWidth / 2.0f, screenHeight / 2.0f, 30);
-    game.maxScore = 1;
+    game.maxScore = 5;
     game.scoreboard = ScoreBoardInit();
     return game;
 }
