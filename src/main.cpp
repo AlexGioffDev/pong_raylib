@@ -1,4 +1,3 @@
-
 #include "raylib.h"
 #include "game_state.hpp"
 #include "main_menu.hpp"
