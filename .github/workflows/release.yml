@@ -37,8 +37,8 @@ jobs:
             cp build/mio_progetto dist/
           fi
           [ -d resources ] && cp -r resources dist/ || true
-          cd dist && 7z a ../pong-${{ runner.os }}.zip .
-
+          cd dist
+          cmake -E tar cf ../pong-${{ runner.os }}.zip --format=zip .
       - uses: softprops/action-gh-release@v2
         with:
           files: pong-${{ runner.os }}.zip
